@@ -276,7 +276,10 @@ void ImageSaverNode::callbackWithCameraInfo(
 
   // save the CameraInfo
   if (info) {
-    filename = std::filesystem::path{filename}.replace_extension(".ini").string();
+    const auto & distortion_model = info->distortion_model;
+    const std::string extension =
+      (distortion_model.empty() || distortion_model == "plumb_bob") ? ".ini" : ".yaml";
+    filename = std::filesystem::path{filename}.replace_extension(extension).string();
     camera_calibration_parsers::writeCalibration(filename, "camera", *info);
   }
 
